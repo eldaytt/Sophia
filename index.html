@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Um cantinho para Sophia 🤍</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --creme: #f8f5ef;
+  --verde: #78836a;
+  --verde-escuro: #465440;
+  --bege: #e9e1d5;
+  --marrom: #776b5d;
+  --branco: #fffdf9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--creme);
+  color: var(--marrom);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(248,245,239,.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(120,131,106,.12);
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  color: var(--verde-escuro);
+}
+
+.menu {
+  display: flex;
+  gap: 22px;
+}
+
+.menu a {
+  text-decoration: none;
+  color: var(--marrom);
+  font-size: 12px;
+  transition: .3s;
+}
+
+.menu a:hover {
+  color: var(--verde);
+}
+
+section {
+  padding: 100px 8%;
+  scroll-margin-top: 65px;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  background:
+    radial-gradient(circle at 15% 20%, #e9e6d9 0, transparent 25%),
+    radial-gradient(circle at 85% 80%, #e8dfd1 0, transparent 30%),
+    var(--creme);
+  padding-top: 130px;
+}
+
+.hero-content {
+  max-width: 750px;
+  animation: aparecer 1.5s ease;
+}
+
+.pequeno-titulo {
+  color: var(--verde);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 10px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 9vw, 88px);
+  line-height: 1.05;
+  color: var(--verde-escuro);
+  margin-bottom: 25px;
+}
+
+.hero p {
+  font-size: 14px;
+  line-height: 2;
+  max-width: 490px;
+  margin: auto;
+  color: #81786c;
+}
+
+.botao {
+  display: inline-block;
+  margin-top: 35px;
+  padding: 14px 28px;
+  border: 1px solid var(--verde);
+  border-radius: 30px;
+  background: transparent;
+  color: var(--verde-escuro);
+  font-size: 12px;
+  transition: .3s;
+}
+
+.botao:hover {
+  background: var(--verde);
+  color: white;
+  transform: translateY(-3px);
+}
+
+.flor {
+  position: absolute;
+  font-size: 35px;
+  opacity: .45;
+  animation: flutuar 5s ease-in-out infinite;
+}
+
+.flor1 {
+  top: 22%;
+  left: 9%;
+}
+
+.flor2 {
+  bottom: 18%;
+  right: 10%;
+  animation-delay: 1s;
+}
+
+.flor3 {
+  top: 35%;
+  right: 15%;
+  font-size: 22px;
+  animation-delay: 2s;
+}
+
+.subtitulo {
+  font-size: 12px;
+  color: var(--verde);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.titulo-secao {
+  font-size: clamp(35px, 6vw, 52px);
+  color: var(--verde-escuro);
+  margin-bottom: 35px;
+}
+
+.texto-central {
+  max-width: 700px;
+  margin: auto;
+  text-align: center;
+  line-height: 2;
+  font-size: 14px;
+}
+
+.texto-central p {
+  margin-bottom: 20px;
+}
+
+.carta-area {
+  background: #eeeae1;
+  text-align: center;
+}
+
+.envelope {
+  width: min(310px, 85vw);
+  height: 190px;
+  margin: 55px auto 15px;
+  position: relative;
+  background: #d8d5c5;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 0 15px 35px rgba(70,84,64,.12);
+  transition: transform .4s;
+}
+
+.envelope:hover {
+  transform: translateY(-5px);
+}
+
+.envelope::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #e5dfd1;
+  clip-path: polygon(0 0, 100% 0, 50% 65%);
+  z-index: 3;
+  transform-origin: top;
+  transition: transform .7s;
+}
+
+.envelope.aberto::before {
+  transform: rotateX(180deg);
+}
+
+.envelope::after {
+  content: '♡';
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 35px;
+  color: var(--verde-escuro);
+  z-index: 4;
+}
+
+.carta {
+  display: none;
+  max-width: 550px;
+  margin: 30px auto;
+  padding: 35px;
+  background: var(--branco);
+  border-radius: 5px;
+  box-shadow: 0 10px 30px rgba(70,84,64,.08);
+  text-align: left;
+  line-height: 2;
+  font-size: 14px;
+  animation: aparecer .8s ease;
+}
+
+.carta.visivel {
+  display: block;
+}
+
+.carta h3 {
+  font-size: 30px;
+  color: var(--verde-escuro);
+  margin-bottom: 15px;
+}
+
+.historia {
+  max-width: 750px;
+  margin: auto;
+}
+
+.momento {
+  padding: 25px;
+  margin: 25px 0;
+  border-left: 2px solid #aab19b;
+  background: rgba(255,255,255,.45);
+  border-radius: 0 8px 8px 0;
+  transition: .3s;
+}
+
+.momento:hover {
+  transform: translateX(7px);
+  background: white;
+}
+
+.momento .data {
+  color: var(--verde);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.momento h3 {
+  color: var(--verde-escuro);
+  font-size: 28px;
+  margin: 8px 0;
+}
+
+.momento p {
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.contador {
+  text-align: center;
+  background: #e9e5da;
+}
+
+.contador-boxes {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 35px;
+}
+
+.tempo-box {
+  min-width: 90px;
+  padding: 20px 12px;
+  background: rgba(255,255,255,.65);
+  border-radius: 8px;
+}
+
+.tempo-box strong {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 35px;
+  color: var(--verde-escuro);
+}
+
+.tempo-box span {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  max-width: 850px;
+  margin: 35px auto;
+}
+
+.foto {
+  min-height: 220px;
+  background: #e7e1d6;
+  border-radius: 5px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: .4s;
+}
+
+.foto:nth-child(even) {
+  transform: translateY(25px);
+}
+
+.foto img {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  object-fit: cover;
+  transition: .5s;
+}
+
+.foto:hover img {
+  transform: scale(1.06);
+}
+
+.foto span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 15px;
+  background: linear-gradient(transparent, rgba(0,0,0,.5));
+  color: white;
+  font-size: 12px;
+}
+
+.amo {
+  background: #eeeae1;
+  text-align: center;
+}
+
+.revelacao {
+  max-width: 650px;
+  margin: 25px auto;
+  display: none;
+  text-align: left;
+  line-height: 2;
+  font-size: 14px;
+}
+
+.revelacao.visivel {
+  display: block;
+  animation: aparecer 1s ease;
+}
+
+.revelacao p {
+  margin: 15px 0;
+}
+
+.mensagem-surpresa {
+  text-align: center;
+  background: #e5e7dc;
+}
+
+.mensagem-caixa {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 35px;
+  background: rgba(255,255,255,.6);
+  border-radius: 8px;
+  min-height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  color: var(--verde-escuro);
+}
+
+.musica {
+  text-align: center;
+}
+
+.player {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 8px;
+}
+
+.player iframe {
+  width: 100%;
+  height: 220px;
+  border: 0;
+  border-radius: 5px;
+  margin-top: 15px;
+}
+
+.final {
+  text-align: center;
+  background: var(--verde-escuro);
+  color: #f8f5ef;
+  padding: 120px 8%;
+}
+
+.final h2 {
+  font-size: clamp(40px, 7vw, 65px);
+  margin-bottom: 20px;
+}
+
+.final p {
+  line-height: 2;
+  font-size: 14px;
+}
+
+.final-escondido {
+  display: none;
+  margin-top: 30px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  animation: aparecer 1s ease;
+}
+
+.final-escondido.visivel {
+  display: block;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: var(--verde-escuro);
+  color: #d9dfd1;
+  font-size: 11px;
+}
+
+.cora {
+  position: fixed;
+  pointer-events: none;
+  z-index: 999;
+  animation: subir 1.5s forwards;
+  color: #a87979;
+  font-size: 20px;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-15px) rotate(8deg); }
+}
+
+@keyframes subir {
+  to {
+    opacity: 0;
+    transform: translateY(-100px) scale(1.8);
+  }
+}
+
+@media(max-width: 650px) {
+  header {
+    padding: 15px 5%;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .menu {
+    gap: 12px;
+  }
+
+  .menu a {
+    font-size: 10px;
+  }
+
+  section {
+    padding: 85px 7%;
+  }
+
+  .galeria {
+    gap: 10px;
+  }
+
+  .foto, .foto img {
+    min-height: 160px;
+  }
+
+  .tempo-box {
+    min-width: 75px;
+  }
+}
+
+@media(max-width: 390px) {
+  .menu {
+    gap: 8px;
+  }
+
+  .menu a {
+    font-size: 9px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Sophia ♡</div>
+
+  <nav class="menu">
+    <a href="#inicio">Início</a>
+    <a href="#carta">Carta</a>
+    <a href="#historia">História</a>
+    <a href="#fotos">Fotos</a>
+  </nav>
+</header>
+
+<!-- INÍCIO -->
+
+<section class="hero" id="inicio">
+
+  <span class="flor flor1">✿</span>
+  <span class="flor flor2">❀</span>
+  <span class="flor flor3">♡</span>
+
+  <div class="hero-content">
+
+    <div class="pequeno-titulo">
+      Um pequeno cantinho feito com carinho
+    </div>
+
+    <h1>Um lugar para guardar o que sinto.</h1>
+
+    <p>
+      Algumas lembranças, pequenos detalhes e um carinho enorme
+      que nem sempre consigo colocar em palavras.
+    </p>
+
+    <a href="#carta" class="botao">
+      Comece por aqui ♡
+    </a>
+
+  </div>
+
+</section>
+
+
+<!-- CARTINHA -->
+
+<section class="carta-area" id="carta">
+
+  <div class="subtitulo">Uma coisa que quero te dizer</div>
+
+  <h2 class="titulo-secao">Uma cartinha para você.</h2>
+
+  <p class="texto-central">
+    Talvez algumas coisas sejam mais fáceis de escrever
+    do que falar olhando nos seus olhos.
+  </p>
+
+  <div class="envelope" id="envelope"
+       onclick="abrirCarta()"></div>
+
+  <p style="font-size:12px; margin-top:15px;">
+    Toque no envelope para abrir ♡
+  </p>
+
+  <div class="carta" id="cartaTexto">
+
+    <h3>Para você, Sophia.</h3>
+
+    <p>
+      Às vezes, sinto que não consigo demonstrar ou colocar
+      em palavras tudo o que sinto por você. Talvez eu não
+      consiga expressar da maneira que gostaria, mas isso
+      nunca significou que meus sentimentos fossem pequenos.
+    </p>
+
+    <p>
+      Quando estou com você, sinto que posso simplesmente
+      ser eu mesma. Não preciso fingir, esconder meus jeitos
+      ou tentar ser alguém diferente. Você me transmite uma
+      tranquilidade e uma segurança difíceis de explicar.
+    </p>
+
+    <p>
+      Eu amo estar perto de você, receber seu carinho,
+      seus abraços e até suas mordidas, mesmo quando elas doem.
+    </p>
+
+    <p>
+      Amo suas brincadeiras, suas expressões, suas caretas
+      e todas aquelas pequenas coisas que talvez você nem
+      perceba que me encantam.
+    </p>
+
+    <p>
+      E, se pudesse escolher, gostaria de guardar um
+      pouquinho de cada momento ao seu lado.
+    </p>
+
+    <p>
+      Talvez você já saiba que eu te amo, mas nunca quero
+      que se esqueça do quanto é especial para mim.
+    </p>
+
+    <p style="margin-top:25px;">
+      Com carinho,<br>
+      alguém que gosta muito de você. ♡
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- HISTÓRIA -->
+
+<section id="historia">
+
+  <div class="subtitulo" style="text-align:center;">
+    Nossa pequena história
+  </div>
+
+  <h2 class="titulo-secao" style="text-align:center;">
+    Como tudo começou...
+  </h2>
+
+  <div class="historia">
+
+    <div class="momento">
+
+      <div class="data">26 de janeiro de 2025</div>
+
+      <h3>Uma mensagem inesperada 🔵⚫⚪</h3>
+
+      <p>
+        É engraçado pensar que tudo começou com uma simples
+        mensagem no Instagram, por causa de um time de futebol.
+        Você me mandou mensagem falando sobre o Grêmio.
+      </p>
+
+      <p>
+        Eu não imaginava que aquela conversa me aproximaria
+        tanto de alguém que se tornaria tão especial para mim.
+        Talvez o Grêmio tenha dado o primeiro empurrãozinho
+        nessa história.
+      </p>
+
+    </div>
+
+
+    <div class="momento">
+
+      <div class="data">Uma lembrança que guardo com carinho</div>
+
+      <h3>Aquela esquina...</h3>
+
+      <p>
+        Eu nunca vou esquecer daquele dia. Aquela esquina do
+        meu colégio talvez não tenha nada de especial para
+        outras pessoas, mas, para mim, sempre vai guardar
+        uma lembrança muito bonita: nosso primeiro selinho.
+      </p>
+
+      <p>
+        Lembro que você tomou a iniciativa e eu estava
+        completamente nervosa, morrendo de vergonha.
+        Por dentro, era uma mistura de sentimentos que
+        eu nem sabia explicar direito.
+      </p>
+
+      <p>
+        Mas lembro de uma coisa: eu estava muito feliz
+        por estar ali com você.
+      </p>
+
+      <p>
+        Pode parecer uma lembrança simples, mas é uma
+        daquelas que eu gostaria de reviver só para
+        sentir tudo novamente.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- CONTADOR -->
+
+<section class="contador">
+
+  <div class="subtitulo">Desde aquele dia</div>
+
+  <h2 class="titulo-secao">
+    O tempo desde a nossa primeira conversa.
+  </h2>
+
+  <p class="texto-central">
+    Quem diria que uma mensagem sobre futebol
+    renderia tantas lembranças?
+  </p>
+
+  <div class="contador-boxes">
+
+    <div class="tempo-box">
+      <strong id="dias">0</strong>
+      <span>Dias</span>
+    </div>
+
+    <div class="tempo-box">
+      <strong id="horas">0</strong>
+      <span>Horas</span>
+    </div>
+
+    <div class="tempo-box">
+      <strong id="minutos">0</strong>
+      <span>Minutos</span>
+    </div>
+
+    <div class="tempo-box">
+      <strong id="segundos">0</strong>
+      <span>Segundos</span>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FOTOS -->
+
+<section id="fotos">
+
+  <div class="subtitulo" style="text-align:center;">
+    Nossas lembranças
+  </div>
+
+  <h2 class="titulo-secao" style="text-align:center;">
+    Pequenos registros, grandes sentimentos.
+  </h2>
+
+  <p class="texto-central">
+    Cada fotografia guarda um pedacinho de uma lembrança.
+    Aqui, quero deixar alguns desses momentos.
+  </p>
+
+  <div class="galeria">
+
+    <div class="foto" onclick="ampliarFoto(this)">
+      <img src="https://placehold.co/600x750/e9e1d5/78836a?text=Sua+foto+1"
+           alt="Lembrança 1">
+      <span>Uma lembrança especial ♡</span>
+    </div>
+
+    <div class="foto" onclick="ampliarFoto(this)">
+      <img src="https://placehold.co/600x750/e9e1d5/78836a?text=Sua+foto+2"
+           alt="Lembrança 2">
+      <span>Um momento nosso.</span>
+    </div>
+
+    <div class="foto" onclick="ampliarFoto(this)">
+      <img src="https://placehold.co/600x750/e9e1d5/78836a?text=Sua+foto+3"
+           alt="Lembrança 3">
+      <span>Daqueles que quero guardar.</span>
+    </div>
+
+    <div class="foto" onclick="ampliarFoto(this)">
+      <img src="https://placehold.co/600x750/e9e1d5/78836a?text=Sua+foto+4"
+           alt="Lembrança 4">
+      <span>Mais um pedacinho da gente.</span>
+    </div>
+
+  </div>
+
+  <p class="texto-central" style="font-size:11px;">
+    Depois podemos substituir essas imagens pelas fotografias de vocês.
+  </p>
+
+</section>
+
+
+<!-- O QUE EU AMO -->
+
+<section class="amo" id="detalhes">
+
+  <div class="subtitulo">Pequenos detalhes</div>
+
+  <h2 class="titulo-secao">
+    O que eu amo em você.
+  </h2>
+
+  <p class="texto-central">
+    Existem coisas que talvez você nem perceba,
+    mas que fazem você ser ainda mais especial para mim.
+  </p>
+
+  <button class="botao" onclick="revelarAmor()">
+    Descubra ♡
+  </button>
+
+  <div class="revelacao" id="revelacao">
+
+    <p>
+      Eu amo seu cabelo ondulado, seus olhos castanhos,
+      suas expressões quando falo alguma coisa, suas
+      caretas engraçadas e estranhamente atraentes.
+    </p>
+
+    <p>
+      Amo suas mãos, sua pancinha, seus pés engraçados,
+      seus lábios macios e beijáveis.
+    </p>
+
+    <p>
+      Amo seu jeito de me tratar, o carinho que você me dá
+      e a maneira como me faz sentir.
+    </p>
+
+    <p>
+      Eu amo cada detalhe seu. Inclusive aqueles que
+      talvez você nem goste tanto.
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- MENSAGENS SURPRESA -->
+
+<section class="mensagem-surpresa">
+
+  <div class="subtitulo">Um carinho inesperado</div>
+
+  <h2 class="titulo-secao">
+    Um recadinho para você.
+  </h2>
+
+  <div class="mensagem-caixa" id="mensagem">
+    Toque no botão e descubra uma mensagem...
+  </div>
+
+  <button class="botao" onclick="novaMensagem()">
+    Quero outro recadinho ♡
+  </button>
+
+</section>
+
+
+<!-- MÚSICA -->
+
+<section class="musica" id="musica">
+
+  <div class="subtitulo">Uma música especial</div>
+
+  <h2 class="titulo-secao">
+    Lisboa — ANAVITÓRIA
+  </h2>
+
+  <p class="texto-central">
+    Porque algumas músicas parecem guardar sentimentos
+    que a gente nem sempre consegue explicar.
+  </p>
+
+  <div class="player">
+
+    <p style="font-family:'Cormorant Garamond',serif;
+              font-size:24px;color:#465440;">
+      Lisboa ♡
+    </p>
+
+    <p style="font-size:12px;margin-top:5px;">
+      ANAVITÓRIA
+    </p>
+
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/KS_TrJOQB-g?rel=0"
+      title="Lisboa - ANAVITÓRIA"
+      allow="accelerometer; autoplay; clipboard-write;
+      encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+
+  </div>
+
+</section>
+
+
+<!-- SURPRESA FINAL -->
+
+<section class="final">
+
+  <div class="subtitulo" style="color:#d5dccb;">
+    Antes de ir...
+  </div>
+
+  <h2>Que bom que aquela mensagem chegou até mim.</h2>
+
+  <p>
+    Se existe algo que quero que você leve deste pequeno
+    cantinho, é a certeza de que você é muito especial para mim.
+  </p>
+
+  <p style="margin-top:15px;">
+    Obrigada por ser você. ♡
+  </p>
+
+  <button class="botao"
+          style="color:white;border-color:#d5dccb;"
+          onclick="abrirFinal()">
+    Tem mais uma coisinha...
+  </button>
+
+  <div class="final-escondido" id="finalEscondido">
+    Eu te amo, Sophia. ♡
+    <br><br>
+    E gosto muito de ter você na minha vida.
+  </div>
+
+</section>
+
+
+<footer>
+  Feito com carinho, especialmente para você. ♡
+</footer>
+<script>
+
+// ABRIR A CARTINHA
+function abrirCarta() {
+  const envelope = document.getElementById('envelope');
+  const carta = document.getElementById('cartaTexto');
+
+  envelope.classList.toggle('aberto');
+  carta.classList.toggle('visivel');
+}
+
+
+// REVELAR O QUE EU AMO
+function revelarAmor() {
+  const texto = document.getElementById('revelacao');
+
+  texto.classList.toggle('visivel');
+
+  if (texto.classList.contains('visivel')) {
+    document.querySelector('.amo .botao').textContent =
+      'Esconder ♡';
+  } else {
+    document.querySelector('.amo .botao').textContent =
+      'Descubra ♡';
+  }
+}
+
+
+// CONTADOR DESDE O PRIMEIRO CONTATO
+function atualizarContador() {
+
+  const inicio = new Date(2025, 0, 26, 0, 0, 0);
+  const agora = new Date();
+
+  let diferenca = agora - inicio;
+
+  if (diferenca < 0) diferenca = 0;
+
+  const segundosTotais = Math.floor(diferenca / 1000);
+
+  const dias = Math.floor(segundosTotais / 86400);
+  const horas = Math.floor((segundosTotais % 86400) / 3600);
+  const minutos = Math.floor((segundosTotais % 3600) / 60);
+  const segundos = segundosTotais % 60;
+
+  document.getElementById('dias').textContent = dias;
+  document.getElementById('horas').textContent = horas;
+  document.getElementById('minutos').textContent = minutos;
+  document.getElementById('segundos').textContent = segundos;
+
+}
+
+atualizarContador();
+setInterval(atualizarContador, 1000);
+
+
+// MENSAGENS ALEATÓRIAS
+const mensagens = [
+
+  "Espero que você nunca duvide do quanto é especial. ♡",
+
+  "Seu sorriso é uma das minhas coisas favoritas.",
+
+  "Ainda bem que aquele dia você resolveu me mandar mensagem.",
+
+  "Você tem um jeitinho que consegue deixar meus dias melhores.",
+
+  "Gosto de você até nos seus momentos mais aleatórios.",
+
+  "Se eu pudesse guardar momentos em potinhos, guardaria muitos dos nossos.",
+
+  "Nunca perca esse seu jeitinho que eu tanto amo.",
+
+  "Você é uma das minhas coincidências favoritas.",
+
+  "Tem pessoas que chegam sem avisar e acabam se tornando especiais.",
+
+  "Só queria te lembrar que adoro ter você por perto. ♡"
+
+];
+
+let ultimaMensagem = -1;
+
+function novaMensagem() {
+
+  let numero;
+
+  do {
+    numero = Math.floor(Math.random() * mensagens.length);
+  } while (numero === ultimaMensagem);
+
+  ultimaMensagem = numero;
+
+  const caixa = document.getElementById('mensagem');
+
+  caixa.style.opacity = 0;
+
+  setTimeout(() => {
+    caixa.textContent = mensagens[numero];
+    caixa.style.opacity = 1;
+  }, 250);
+
+}
+
+
+// AMPLIAR FOTOGRAFIAS
+function ampliarFoto(elemento) {
+
+  const imagem = elemento.querySelector('img');
+
+  const modal = document.createElement('div');
+
+  modal.style.position = 'fixed';
+  modal.style.inset = '0';
+  modal.style.background = 'rgba(25,30,24,.92)';
+  modal.style.display = 'flex';
+  modal.style.alignItems = 'center';
+  modal.style.justifyContent = 'center';
+  modal.style.flexDirection = 'column';
+  modal.style.zIndex = '9999';
+  modal.style.padding = '25px';
+  modal.style.cursor = 'pointer';
+
+  const foto = document.createElement('img');
+
+  foto.src = imagem.src;
+  foto.alt = imagem.alt;
+
+  foto.style.maxWidth = '95%';
+  foto.style.maxHeight = '80vh';
+  foto.style.objectFit = 'contain';
+  foto.style.borderRadius = '5px';
+
+  const aviso = document.createElement('p');
+
+  aviso.textContent = 'Toque para fechar ♡';
+  aviso.style.color = 'white';
+  aviso.style.marginTop = '20px';
+  aviso.style.fontSize = '12px';
+
+  modal.appendChild(foto);
+  modal.appendChild(aviso);
+
+  modal.onclick = function() {
+    modal.remove();
+  };
+
+  document.body.appendChild(modal);
+
+}
+
+
+// SURPRESA FINAL
+function abrirFinal() {
+
+  const surpresa = document.getElementById('finalEscondido');
+
+  surpresa.classList.toggle('visivel');
+
+  if (surpresa.classList.contains('visivel')) {
+    document.querySelector('.final .botao').textContent =
+      'Fechar surpresa ♡';
+  } else {
+    document.querySelector('.final .botao').textContent =
+      'Tem mais uma coisinha...';
+  }
+
+}
+
+
+// CORAÇÕES AO TOCAR NA TELA
+document.addEventListener('click', function(event) {
+
+  if (event.target.closest('button') ||
+      event.target.closest('a') ||
+      event.target.closest('.envelope')) {
+
+    const coracao = document.createElement('span');
+
+    coracao.className = 'cora';
+    coracao.textContent = '♡';
+
+    coracao.style.left = event.clientX + 'px';
+    coracao.style.top = event.clientY + 'px';
+
+    document.body.appendChild(coracao);
+
+    setTimeout(() => {
+      coracao.remove();
+    }, 1500);
+
+  }
+
+});
+
+
+// ANIMAÇÃO SUAVE AO ROLAR A PÁGINA
+const observador = new IntersectionObserver((elementos) => {
+
+  elementos.forEach(elemento => {
+
+    if (elemento.isIntersecting) {
+
+      elemento.target.style.opacity = '1';
+      elemento.target.style.transform = 'translateY(0)';
+
+      observador.unobserve(elemento.target);
+
+    }
+
+  });
+
+}, {
+  threshold: 0.12
+});
+
+document.querySelectorAll(
+  '.momento, .tempo-box, .foto, .player'
+).forEach(elemento => {
+
+  elemento.style.opacity = '0';
+  elemento.style.transform = 'translateY(20px)';
+  elemento.style.transition = 'opacity .8s ease, transform .8s ease';
+
+  observador.observe(elemento);
+
+});
+
+</script>
+
+</body>
+</html>
